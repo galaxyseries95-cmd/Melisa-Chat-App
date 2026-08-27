@@ -277,7 +277,7 @@ export default function ChatScreen() {
   }, [notice]);
 
   const chatItems = useMemo(() => buildChatItems(messages), [messages]);
-  const topInset = Platform.OS === 'web' ? Math.max(insets.top, 67) : insets.top;
+  const topInset = Platform.OS === 'web' ? Math.max(insets.top, 8) : insets.top;
   const bottomInset = Platform.OS === 'web' ? 34 : insets.bottom;
 
   const sendMessage = useCallback(() => {
@@ -547,8 +547,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     borderBottomWidth: StyleSheet.hairlineWidth,
     flexDirection: 'row',
-    minHeight: 86,
-    paddingBottom: 10,
+    minHeight: 64,
+    paddingBottom: 8,
     paddingHorizontal: 10,
   },
   iconButton: {
