@@ -84,7 +84,8 @@ const initialMessages: Message[] = [
   { id: 'm39', text: 'Good morning my love, how are you?', time: '10:12 AM', date: '24 August', outgoing: true, order: 40 },
   { id: 'm40', text: "What's going on?", time: '10:14 AM', date: '24 August', outgoing: true, order: 41 },
   { id: 'm41', text: "The account is still on hold, honey. The bank hasn't contacted me.", time: '10:17 AM', date: '24 August', outgoing: false, order: 42 },
-  { id: 'm42', text: "They advised me not to go inside the bank because there have been fraudulent activities on my account.", time: '10:18 AM', date: '24 August', outgoing: false, order: 43 },
+  { id: 'm42', text: "My son advised me not to go inside the bank because there have been fraudulent activities on my account.", time: '10:18 AM', date: '24 August', outgoing: false, order: 43 },
+  { id: 'm43', text: 'Alright honey, do well to keep checking your mail to know if the bank has contacted you.', time: '10:21 AM', date: '24 August', outgoing: true, order: 44 },
 ];
 
 function buildChatItems(messages: Message[]): ChatItem[] {
@@ -220,6 +221,12 @@ export default function ChatScreen() {
               }
               if (message.id === 'm35' && message.attachment === 'bank-email') {
                 return { ...message, text: '' };
+              }
+              if (message.id === 'm42') {
+                return {
+                  ...message,
+                  text: 'My son advised me not to go inside the bank because there have been fraudulent activities on my account.',
+                };
               }
               return message;
             });
