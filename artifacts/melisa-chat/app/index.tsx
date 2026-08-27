@@ -40,7 +40,7 @@ type MessageItem = Message & {
 
 type ChatItem = DateItem | MessageItem;
 
-const STORAGE_KEY = '@melisa-chat/messages';
+const STORAGE_KEY = '@melisa-chat/messages-v2';
 
 const initialMessages: Message[] = [
   { id: 'm1', text: 'I know, thank you my love. How was your day?', time: '4:42 PM', date: '10 August', outgoing: false, order: 1 },
@@ -82,25 +82,38 @@ const initialMessages: Message[] = [
   { id: 'm36', text: 'Okay honey, please keep checking your email for any response from the bank concerning your account.', time: '9:20 AM', date: '14 August', outgoing: true, order: 37 },
   { id: 'm37', text: "But honey, I'm scared.", time: '9:22 AM', date: '14 August', outgoing: false, order: 38 },
   { id: 'm38', text: 'You have nothing to worry about. We will finally resolve everything.', time: '9:24 AM', date: '14 August', outgoing: true, order: 39 },
-  { id: 'm44', text: 'Good morning my love. I woke up thinking about you.', time: '8:41 AM', date: '17 August', outgoing: true, order: 40 },
-  { id: 'm45', text: 'Good morning honey. I was thinking about you too. How did you sleep?', time: '8:46 AM', date: '17 August', outgoing: false, order: 41 },
-  { id: 'm46', text: 'I slept well, just missing you. What are you doing today?', time: '8:49 AM', date: '17 August', outgoing: true, order: 42 },
-  { id: 'm47', text: "I'm just at home resting. I might cook later and take it easy.", time: '8:52 AM', date: '17 August', outgoing: false, order: 43 },
-  { id: 'm48', text: 'That sounds good. Eat something nice for me. I love you.', time: '8:55 AM', date: '17 August', outgoing: true, order: 44 },
-  { id: 'm49', text: 'I love you too, baby. Talk later.', time: '8:58 AM', date: '17 August', outgoing: false, order: 45 },
-  { id: 'm50', text: 'Honey no response', time: '11:05 AM', date: '20 August', outgoing: true, order: 46 },
-  { id: 'm51', text: 'Hey baby', time: '2:40 PM', date: '20 August', outgoing: true, order: 47 },
-  { id: 'm52', text: 'Voice call', time: '7:18 PM', date: '20 August', outgoing: true, order: 48, event: 'missed-voice-call' },
-  { id: 'm39', text: 'Good morning my love, how are you?', time: '10:12 AM', date: '24 August', outgoing: true, order: 49 },
-  { id: 'm40', text: "What's going on?", time: '10:14 AM', date: '24 August', outgoing: true, order: 50 },
-  { id: 'm41', text: "The account is still on hold, honey. The bank hasn't contacted me.", time: '10:17 AM', date: '24 August', outgoing: false, order: 51 },
-  { id: 'm42', text: "My son advised me not to go inside the bank because there have been fraudulent activities on my account.", time: '10:18 AM', date: '24 August', outgoing: false, order: 52 },
-  { id: 'm43', text: 'Alright honey, do well to keep checking your mail to know if the bank has contacted you.', time: '10:21 AM', date: '24 August', outgoing: true, order: 53 },
+  { id: 'm44', text: 'Good morning my love. I woke up thinking about you.', time: '8:41 AM', date: '15 August', outgoing: true, order: 40 },
+  { id: 'm45', text: 'Good morning honey. I was thinking about you too. How did you sleep?', time: '8:46 AM', date: '15 August', outgoing: false, order: 41 },
+  { id: 'm46', text: 'I slept well, just missing you. What are you doing today?', time: '8:49 AM', date: '15 August', outgoing: true, order: 42 },
+  { id: 'm47', text: "I'm just at home resting. I might cook later and take it easy.", time: '8:52 AM', date: '15 August', outgoing: false, order: 43 },
+  { id: 'm48', text: 'That sounds good. Eat something nice for me. I love you.', time: '8:55 AM', date: '15 August', outgoing: true, order: 44 },
+  { id: 'm49', text: 'I love you too, baby. Talk later.', time: '8:58 AM', date: '15 August', outgoing: false, order: 45 },
+  { id: 'm53', text: 'Hey my love, just checking in. How are you today?', time: '7:12 PM', date: '17 August', outgoing: true, order: 46 },
+  { id: 'm54', text: "I'm okay honey. Just taking it easy tonight. I miss you.", time: '7:18 PM', date: '17 August', outgoing: false, order: 47 },
+  { id: 'm55', text: 'I miss you too, baby. Get some rest. I love you.', time: '7:21 PM', date: '17 August', outgoing: true, order: 48 },
+  { id: 'm56', text: 'I love you too. Talk tomorrow.', time: '7:24 PM', date: '17 August', outgoing: false, order: 49 },
+  { id: 'm50', text: 'Honey no response', time: '11:05 AM', date: '20 August', outgoing: true, order: 50 },
+  { id: 'm51', text: 'Hey baby', time: '2:40 PM', date: '20 August', outgoing: true, order: 51 },
+  { id: 'm52', text: 'Voice call', time: '7:18 PM', date: '20 August', outgoing: true, order: 52, event: 'missed-voice-call' },
+  { id: 'm39', text: 'Good morning my love, how are you?', time: '10:12 AM', date: '24 August', outgoing: true, order: 53 },
+  { id: 'm40', text: "What's going on?", time: '10:14 AM', date: '24 August', outgoing: true, order: 54 },
+  { id: 'm41', text: "The account is still on hold, honey. The bank hasn't contacted me.", time: '10:17 AM', date: '24 August', outgoing: false, order: 55 },
+  { id: 'm42', text: "My son advised me not to go inside the bank because there have been fraudulent activities on my account.", time: '10:18 AM', date: '24 August', outgoing: false, order: 56 },
+  { id: 'm43', text: 'Alright honey, do well to keep checking your mail to know if the bank has contacted you.', time: '10:21 AM', date: '24 August', outgoing: true, order: 57 },
 ];
+
+function messageTimestamp(message: Message): number {
+  const parsed = Date.parse(`${message.date} 2026 ${message.time}`);
+  if (!Number.isNaN(parsed)) return parsed;
+  return message.order;
+}
 
 function buildChatItems(messages: Message[]): ChatItem[] {
   const items: ChatItem[] = [];
-  const ordered = [...messages].sort((a, b) => a.order - b.order);
+  const ordered = [...messages].sort((a, b) => {
+    const byTime = messageTimestamp(a) - messageTimestamp(b);
+    return byTime !== 0 ? byTime : a.order - b.order;
+  });
   let currentDate = '';
 
   ordered.forEach((message) => {
@@ -237,33 +250,9 @@ export default function ChatScreen() {
         if (stored) {
           const parsed = JSON.parse(stored) as Message[];
           if (Array.isArray(parsed) && parsed.length > 0) {
-            const storedIds = new Set(parsed.map((message) => message.id));
-            const patched = parsed.map((message) => {
-              if (message.id === 'm21') {
-                return {
-                  ...message,
-                  text: "I will, my love. I'm going for doctor's therapy with my cousin today, so I'll check after that.",
-                };
-              }
-              if (message.id === 'm23') {
-                return { ...message, outgoing: false };
-              }
-              if (message.id === 'm35' && message.attachment === 'bank-email') {
-                return { ...message, text: '' };
-              }
-              if (message.id === 'm42') {
-                return {
-                  ...message,
-                  text: 'My son advised me not to go inside the bank because there have been fraudulent activities on my account.',
-                };
-              }
-              return message;
-            });
-            const patchedIds = new Set(patched.map((message) => message.id));
-            setMessages([
-              ...patched,
-              ...initialMessages.filter((message) => !patchedIds.has(message.id)),
-            ]);
+            const seededIds = new Set(initialMessages.map((message) => message.id));
+            const extras = parsed.filter((message) => !seededIds.has(message.id));
+            setMessages([...initialMessages, ...extras]);
           }
         }
       })
