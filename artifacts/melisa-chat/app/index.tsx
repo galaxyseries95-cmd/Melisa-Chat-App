@@ -64,7 +64,7 @@ const initialMessages: Message[] = [
   { id: 'm20', text: 'Okay, please check when you can and keep me updated.', time: '9:22 AM', date: '11 August', outgoing: true, order: 20 },
   { id: 'm21', text: "I will, my love. I'm going for doctor's therapy with your cousin today, so I'll check after that.", time: '9:24 AM', date: '11 August', outgoing: false, order: 21 },
   { id: 'm22', text: "Good morning, my love. I hope you slept well and woke up feeling okay. I'm checking in to see how you're doing. Let's both remember what we agreed for today—take care of what you need to, keep each other updated, and make time to check in later. I hope you have a beautiful day.", time: '7:30 AM', date: '12 August', outgoing: true, order: 22 },
-  { id: 'm23', text: "Okay honey, I'm good. I'll keep in touch. I love you, baby.", time: '7:35 AM', date: '12 August', outgoing: true, order: 23 },
+  { id: 'm23', text: "Okay honey, I'm good. I'll keep in touch. I love you, baby.", time: '7:35 AM', date: '12 August', outgoing: false, order: 23 },
   { id: 'm24', text: 'Payment receipt', time: '5:08 PM', date: '12 August', outgoing: true, order: 24, attachment: 'receipt' },
   { id: 'm25', text: "Once the $10,000 is sent, I'll update you. If you get the money, please let me know.", time: '5:09 PM', date: '12 August', outgoing: true, order: 25 },
 ];
@@ -180,7 +180,9 @@ export default function ChatScreen() {
           if (Array.isArray(parsed) && parsed.length > 0) {
             const storedIds = new Set(parsed.map((message) => message.id));
             setMessages([
-              ...parsed,
+              ...parsed.map((message) =>
+                message.id === 'm23' ? { ...message, outgoing: false } : message,
+              ),
               ...initialMessages.filter((message) => !storedIds.has(message.id)),
             ]);
           }
