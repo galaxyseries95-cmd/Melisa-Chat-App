@@ -141,8 +141,10 @@ function IconButton({
 function DatePill({ label }: { label: string }) {
   const colors = useColors();
   return (
-    <View style={[styles.datePill, { backgroundColor: colors.datePill }]}>
-      <Text style={[styles.dateText, { color: colors.mutedForeground }]}>{label}</Text>
+    <View style={styles.dateRow}>
+      <View style={[styles.datePill, { backgroundColor: colors.datePill }]}>
+        <Text style={[styles.dateText, { color: colors.mutedForeground }]}>{label}</Text>
+      </View>
     </View>
   );
 }
@@ -620,9 +622,15 @@ const styles = StyleSheet.create({
     opacity: 0.9,
   },
   listContent: {
-    gap: 8,
+    gap: 6,
     paddingHorizontal: 14,
     paddingVertical: 14,
+  },
+  dateRow: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingVertical: 12,
+    width: '100%',
   },
   messageRow: {
     flexDirection: 'row',
@@ -712,9 +720,7 @@ const styles = StyleSheet.create({
     fontSize: 10.5,
   },
   datePill: {
-    alignSelf: 'center',
     borderRadius: 15,
-    marginBottom: 2,
     paddingHorizontal: 15,
     paddingVertical: 7,
     shadowColor: '#18221b',
