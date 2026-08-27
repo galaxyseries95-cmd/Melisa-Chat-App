@@ -24,6 +24,7 @@ type Message = {
   date: string;
   outgoing: boolean;
   order: number;
+  attachment?: 'receipt';
 };
 
 type DateItem = {
@@ -63,6 +64,9 @@ const initialMessages: Message[] = [
   { id: 'm20', text: 'Okay, please check when you can and keep me updated.', time: '9:22 AM', date: '11 August', outgoing: true, order: 20 },
   { id: 'm21', text: "I will, my love. I'm going for doctor's therapy with your cousin today, so I'll check after that.", time: '9:24 AM', date: '11 August', outgoing: false, order: 21 },
   { id: 'm22', text: "Good morning, my love. I hope you slept well and woke up feeling okay. I'm checking in to see how you're doing. Let's both remember what we agreed for today—take care of what you need to, keep each other updated, and make time to check in later. I hope you have a beautiful day.", time: '7:30 AM', date: '12 August', outgoing: true, order: 22 },
+  { id: 'm23', text: "Okay honey, I'm good. I'll keep in touch. I love you, baby.", time: '7:35 AM', date: '12 August', outgoing: true, order: 23 },
+  { id: 'm24', text: 'Payment receipt', time: '5:08 PM', date: '12 August', outgoing: true, order: 24, attachment: 'receipt' },
+  { id: 'm25', text: "Once the $10,000 is sent, I'll update you. If you get the money, please let me know.", time: '5:09 PM', date: '12 August', outgoing: true, order: 25 },
 ];
 
 function buildChatItems(messages: Message[]): ChatItem[] {
@@ -126,14 +130,24 @@ function MessageBubble({ message }: { message: Message }) {
       <View
         style={[
           styles.bubble,
+            message.attachment === 'receipt' && styles.receiptBubble,
           message.outgoing
             ? { backgroundColor: colors.outgoingBubble }
             : { backgroundColor: colors.incomingBubble },
         ]}
       >
-        <Text style={[styles.messageText, { color: colors.foreground }]}>
-          {message.text}
-        </Text>
+        {message.attachment === 'receipt' ? (
+          <Image
+            accessibilityLabel="Payment receipt"
+            contentFit="cover"
+            source={require('../assets/images/payment-receipt.jpeg')}
+            style={styles.receiptImage}
+          />
+        ) : (
+          <Text style={[styles.messageText, { color: colors.foreground }]}>
+            {message.text}
+          </Text>
+        )}
         <View style={styles.messageMeta}>
           <Text style={[styles.timeText, { color: colors.mutedForeground }]}>
             {message.time}
@@ -164,7 +178,11 @@ export default function ChatScreen() {
         if (stored) {
           const parsed = JSON.parse(stored) as Message[];
           if (Array.isArray(parsed) && parsed.length > 0) {
-            setMessages(parsed);
+            const storedIds = new Set(parsed.map((message) => message.id));
+            setMessages([
+              ...parsed,
+              ...initialMessages.filter((message) => !storedIds.has(message.id)),
+            ]);
           }
         }
       })
@@ -546,6 +564,15 @@ const styles = StyleSheet.create({
     shadowOffset: { height: 1, width: 0 },
     shadowOpacity: 0.08,
     shadowRadius: 4,
+  },
+  receiptBubble: {
+    paddingHorizontal: 4,
+    paddingTop: 4,
+  },
+  receiptImage: {
+    borderRadius: 12,
+    height: 260,
+    width: 215,
   },
   messageText: {
     fontFamily: 'Inter_400Regular',
