@@ -41,6 +41,23 @@ type ChatItem = DateItem | MessageItem;
 
 const STORAGE_KEY = '@melisa-chat/messages';
 
+function isStoredMessage(value: unknown): value is Message {
+  if (!value || typeof value !== 'object') return false;
+  const message = value as Partial<Message>;
+  return (
+    typeof message.id === 'string' &&
+    typeof message.text === 'string' &&
+    typeof message.time === 'string' &&
+    typeof message.date === 'string' &&
+    typeof message.outgoing === 'boolean' &&
+    typeof message.order === 'number' &&
+    Number.isFinite(message.order) &&
+    (message.attachment === undefined ||
+      message.attachment === 'receipt' ||
+      message.attachment === 'bank-email')
+  );
+}
+
 const initialMessages: Message[] = [
   { id: 'm1', text: 'I know, thank you my love. How was your day?', time: '4:42 PM', date: '10 August', outgoing: false, order: 1 },
   { id: 'm2', text: "Take it easy tonight, okay? I'm here if you want to talk.", time: '4:44 PM', date: '10 August', outgoing: true, order: 2 },
@@ -204,11 +221,12 @@ export default function ChatScreen() {
     AsyncStorage.getItem(STORAGE_KEY)
       .then((stored) => {
         if (stored) {
-          const parsed = JSON.parse(stored) as Message[];
-          if (Array.isArray(parsed) && parsed.length > 0) {
-            const storedIds = new Set(parsed.map((message) => message.id));
+          const parsed: unknown = JSON.parse(stored);
+          const validMessages = Array.isArray(parsed) ? parsed.filter(isStoredMessage) : [];
+          if (validMessages.length > 0) {
+            const storedIds = new Set(validMessages.map((message) => message.id));
             setMessages([
-              ...parsed.map((message) =>
+              ...validMessages.map((message) =>
                 message.id === 'm21'
                   ? {
                       ...message,
@@ -458,7 +476,14 @@ export default function ChatScreen() {
               autoCapitalize="sentences"
               multiline
               onChangeText={setDraft}
-              onSubmitEditing={sendMessage}
+              onSubmitEditing={(event) => {
+                const nativeEvent = event.nativeEvent as typeof event.nativeEvent & {
+                  isComposing?: boolean;
+                  keyCode?: number;
+                };
+                if (nativeEvent.isComposing || nativeEvent.keyCode === 229) return;
+                sendMessage();
+              }}
               placeholder="Message"
               placeholderTextColor={colors.mutedForeground}
               ref={inputRef}
