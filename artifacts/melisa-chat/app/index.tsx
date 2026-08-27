@@ -67,6 +67,15 @@ const initialMessages: Message[] = [
   { id: 'm23', text: "Okay honey, I'm good. I'll keep in touch. I love you, baby.", time: '7:35 AM', date: '12 August', outgoing: false, order: 23 },
   { id: 'm24', text: 'Payment receipt', time: '5:08 PM', date: '12 August', outgoing: true, order: 24, attachment: 'receipt' },
   { id: 'm25', text: "Once the $10,000 is sent, I'll update you. If you get the money, please let me know.", time: '5:09 PM', date: '12 August', outgoing: true, order: 25 },
+  { id: 'm26', text: 'Hello honey, how are you?', time: '11:55 AM', date: '13 August', outgoing: true, order: 26 },
+  { id: 'm27', text: "I'm doing okay, honey. How are you?", time: '11:58 AM', date: '13 August', outgoing: false, order: 27 },
+  { id: 'm28', text: 'Baby, have you gotten the money yet?', time: '12:00 PM', date: '13 August', outgoing: true, order: 28 },
+  { id: 'm29', text: "Not yet, baby. It's still showing as a recent balance in my account, but the transfer should enter by the end of today.", time: '12:02 PM', date: '13 August', outgoing: false, order: 29 },
+  { id: 'm30', text: 'Okay honey, just let me know as soon as the money comes in. My business partners are already asking me about it.', time: '12:05 PM', date: '13 August', outgoing: true, order: 30 },
+  { id: 'm31', text: 'That’s good, honey. Process it tomorrow and let me know when it is ready to send.', time: '3:56 PM', date: '13 August', outgoing: true, order: 31 },
+  { id: 'm32', text: "I've received the transfer. I'll process it tomorrow and send your share.", time: '4:00 PM', date: '13 August', outgoing: false, order: 32 },
+  { id: 'm33', text: 'Honey, I got a message from the bank saying the last transaction is under a compliance review. They want me to explain the purpose of the transfer and who sent it. They are asking several questions, and my account is being reviewed.', time: '9:05 AM', date: '14 August', outgoing: false, order: 33 },
+  { id: 'm34', text: "Okay, my love. Please follow the bank's instructions, answer their questions honestly, and keep me updated.", time: '9:12 AM', date: '14 August', outgoing: true, order: 34 },
 ];
 
 function buildChatItems(messages: Message[]): ChatItem[] {
