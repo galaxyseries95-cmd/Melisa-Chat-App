@@ -24,7 +24,7 @@ type Message = {
   date: string;
   outgoing: boolean;
   order: number;
-  attachment?: 'receipt';
+  attachment?: 'receipt' | 'bank-email';
 };
 
 type DateItem = {
@@ -62,7 +62,7 @@ const initialMessages: Message[] = [
   { id: 'm18', text: 'Did the other payment reflect, my love? We will be receiving another $8,000 and $10,000 into the account, so you can withdraw the whole money together.', time: '9:18 AM', date: '11 August', outgoing: true, order: 18 },
   { id: 'm19', text: "I'm not sure yet, bby. I'll check and let you know as soon as it reflects.", time: '9:20 AM', date: '11 August', outgoing: false, order: 19 },
   { id: 'm20', text: 'Okay, please check when you can and keep me updated.', time: '9:22 AM', date: '11 August', outgoing: true, order: 20 },
-  { id: 'm21', text: "I will, my love. I'm going for doctor's therapy with your cousin today, so I'll check after that.", time: '9:24 AM', date: '11 August', outgoing: false, order: 21 },
+  { id: 'm21', text: "I will, my love. I'm going for doctor's therapy with my cousin today, so I'll check after that.", time: '9:24 AM', date: '11 August', outgoing: false, order: 21 },
   { id: 'm22', text: "Good morning, my love. I hope you slept well and woke up feeling okay. I'm checking in to see how you're doing. Let's both remember what we agreed for today—take care of what you need to, keep each other updated, and make time to check in later. I hope you have a beautiful day.", time: '7:30 AM', date: '12 August', outgoing: true, order: 22 },
   { id: 'm23', text: "Okay honey, I'm good. I'll keep in touch. I love you, baby.", time: '7:35 AM', date: '12 August', outgoing: false, order: 23 },
   { id: 'm24', text: 'Payment receipt', time: '5:08 PM', date: '12 August', outgoing: true, order: 24, attachment: 'receipt' },
@@ -76,6 +76,10 @@ const initialMessages: Message[] = [
   { id: 'm32', text: "I've received the transfer. I'll process it tomorrow and send your share.", time: '4:00 PM', date: '13 August', outgoing: false, order: 32 },
   { id: 'm33', text: 'Honey, I got a message from the bank saying the last transaction is under a compliance review. They want me to explain the purpose of the transfer and who sent it. They are asking several questions, and my account is being reviewed.', time: '9:05 AM', date: '14 August', outgoing: false, order: 33 },
   { id: 'm34', text: "Okay, my love. Please follow the bank's instructions, answer their questions honestly, and keep me updated.", time: '9:12 AM', date: '14 August', outgoing: true, order: 34 },
+  { id: 'm35', text: 'The bank said we have to wait six working days while the investigation continues.', time: '9:15 AM', date: '14 August', outgoing: false, order: 35, attachment: 'bank-email' },
+  { id: 'm36', text: 'Okay honey, please keep checking your email for any response from the bank concerning your account.', time: '9:20 AM', date: '14 August', outgoing: true, order: 36 },
+  { id: 'm37', text: "But honey, I'm scared.", time: '9:22 AM', date: '14 August', outgoing: false, order: 37 },
+  { id: 'm38', text: 'You have nothing to worry about. We will finally resolve everything.', time: '9:24 AM', date: '14 August', outgoing: true, order: 38 },
 ];
 
 function buildChatItems(messages: Message[]): ChatItem[] {
@@ -139,24 +143,39 @@ function MessageBubble({ message }: { message: Message }) {
       <View
         style={[
           styles.bubble,
-            message.attachment === 'receipt' && styles.receiptBubble,
+          (message.attachment === 'receipt' || message.attachment === 'bank-email') &&
+            styles.receiptBubble,
           message.outgoing
             ? { backgroundColor: colors.outgoingBubble }
             : { backgroundColor: colors.incomingBubble },
         ]}
       >
-        {message.attachment === 'receipt' ? (
+        {message.attachment === 'receipt' || message.attachment === 'bank-email' ? (
           <Image
-            accessibilityLabel="Payment receipt"
+            accessibilityLabel={
+              message.attachment === 'receipt' ? 'Payment receipt' : 'Bank email'
+            }
             contentFit="cover"
-            source={require('../assets/images/payment-receipt.jpeg')}
-            style={styles.receiptImage}
+            source={
+              message.attachment === 'receipt'
+                ? require('../assets/images/payment-receipt.jpeg')
+                : require('../assets/images/bank-email.jpeg')
+            }
+            style={[
+              styles.receiptImage,
+              message.attachment === 'bank-email' && styles.bankEmailImage,
+            ]}
           />
-        ) : (
+        ) : null}
+        {message.attachment === 'bank-email' ? (
+          <Text style={[styles.attachmentCaption, { color: colors.foreground }]}>
+            {message.text}
+          </Text>
+        ) : message.attachment !== 'receipt' ? (
           <Text style={[styles.messageText, { color: colors.foreground }]}>
             {message.text}
           </Text>
-        )}
+        ) : null}
         <View style={styles.messageMeta}>
           <Text style={[styles.timeText, { color: colors.mutedForeground }]}>
             {message.time}
@@ -190,7 +209,14 @@ export default function ChatScreen() {
             const storedIds = new Set(parsed.map((message) => message.id));
             setMessages([
               ...parsed.map((message) =>
-                message.id === 'm23' ? { ...message, outgoing: false } : message,
+                message.id === 'm21'
+                  ? {
+                      ...message,
+                      text: "I will, my love. I'm going for doctor's therapy with my cousin today, so I'll check after that.",
+                    }
+                  : message.id === 'm23'
+                    ? { ...message, outgoing: false }
+                    : message,
               ),
               ...initialMessages.filter((message) => !storedIds.has(message.id)),
             ]);
@@ -584,6 +610,16 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     height: 260,
     width: 215,
+  },
+  bankEmailImage: {
+    height: 330,
+  },
+  attachmentCaption: {
+    fontFamily: 'Inter_400Regular',
+    fontSize: 14,
+    lineHeight: 19,
+    paddingHorizontal: 7,
+    paddingTop: 8,
   },
   messageText: {
     fontFamily: 'Inter_400Regular',
