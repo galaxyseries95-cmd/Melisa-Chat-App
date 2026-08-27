@@ -81,6 +81,10 @@ const initialMessages: Message[] = [
   { id: 'm36', text: 'Okay honey, please keep checking your email for any response from the bank concerning your account.', time: '9:20 AM', date: '14 August', outgoing: true, order: 37 },
   { id: 'm37', text: "But honey, I'm scared.", time: '9:22 AM', date: '14 August', outgoing: false, order: 38 },
   { id: 'm38', text: 'You have nothing to worry about. We will finally resolve everything.', time: '9:24 AM', date: '14 August', outgoing: true, order: 39 },
+  { id: 'm39', text: 'Good morning my love, how are you?', time: '10:12 AM', date: '24 August', outgoing: true, order: 40 },
+  { id: 'm40', text: "What's going on?", time: '10:14 AM', date: '24 August', outgoing: true, order: 41 },
+  { id: 'm41', text: "The account is still on hold, honey. The bank hasn't contacted me.", time: '10:17 AM', date: '24 August', outgoing: false, order: 42 },
+  { id: 'm42', text: "They advised me not to go inside the bank because there have been fraudulent activities on my account.", time: '10:18 AM', date: '24 August', outgoing: false, order: 43 },
 ];
 
 function buildChatItems(messages: Message[]): ChatItem[] {
