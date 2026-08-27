@@ -25,6 +25,7 @@ type Message = {
   outgoing: boolean;
   order: number;
   attachment?: 'receipt' | 'bank-email';
+  event?: 'missed-voice-call';
 };
 
 type DateItem = {
@@ -81,11 +82,20 @@ const initialMessages: Message[] = [
   { id: 'm36', text: 'Okay honey, please keep checking your email for any response from the bank concerning your account.', time: '9:20 AM', date: '14 August', outgoing: true, order: 37 },
   { id: 'm37', text: "But honey, I'm scared.", time: '9:22 AM', date: '14 August', outgoing: false, order: 38 },
   { id: 'm38', text: 'You have nothing to worry about. We will finally resolve everything.', time: '9:24 AM', date: '14 August', outgoing: true, order: 39 },
-  { id: 'm39', text: 'Good morning my love, how are you?', time: '10:12 AM', date: '24 August', outgoing: true, order: 40 },
-  { id: 'm40', text: "What's going on?", time: '10:14 AM', date: '24 August', outgoing: true, order: 41 },
-  { id: 'm41', text: "The account is still on hold, honey. The bank hasn't contacted me.", time: '10:17 AM', date: '24 August', outgoing: false, order: 42 },
-  { id: 'm42', text: "My son advised me not to go inside the bank because there have been fraudulent activities on my account.", time: '10:18 AM', date: '24 August', outgoing: false, order: 43 },
-  { id: 'm43', text: 'Alright honey, do well to keep checking your mail to know if the bank has contacted you.', time: '10:21 AM', date: '24 August', outgoing: true, order: 44 },
+  { id: 'm44', text: 'Good morning my love. I woke up thinking about you.', time: '8:41 AM', date: '17 August', outgoing: true, order: 40 },
+  { id: 'm45', text: 'Good morning honey. I was thinking about you too. How did you sleep?', time: '8:46 AM', date: '17 August', outgoing: false, order: 41 },
+  { id: 'm46', text: 'I slept well, just missing you. What are you doing today?', time: '8:49 AM', date: '17 August', outgoing: true, order: 42 },
+  { id: 'm47', text: "I'm just at home resting. I might cook later and take it easy.", time: '8:52 AM', date: '17 August', outgoing: false, order: 43 },
+  { id: 'm48', text: 'That sounds good. Eat something nice for me. I love you.', time: '8:55 AM', date: '17 August', outgoing: true, order: 44 },
+  { id: 'm49', text: 'I love you too, baby. Talk later.', time: '8:58 AM', date: '17 August', outgoing: false, order: 45 },
+  { id: 'm50', text: 'Honey no response', time: '11:05 AM', date: '20 August', outgoing: true, order: 46 },
+  { id: 'm51', text: 'Hey baby', time: '2:40 PM', date: '20 August', outgoing: true, order: 47 },
+  { id: 'm52', text: 'Voice call', time: '7:18 PM', date: '20 August', outgoing: true, order: 48, event: 'missed-voice-call' },
+  { id: 'm39', text: 'Good morning my love, how are you?', time: '10:12 AM', date: '24 August', outgoing: true, order: 49 },
+  { id: 'm40', text: "What's going on?", time: '10:14 AM', date: '24 August', outgoing: true, order: 50 },
+  { id: 'm41', text: "The account is still on hold, honey. The bank hasn't contacted me.", time: '10:17 AM', date: '24 August', outgoing: false, order: 51 },
+  { id: 'm42', text: "My son advised me not to go inside the bank because there have been fraudulent activities on my account.", time: '10:18 AM', date: '24 August', outgoing: false, order: 52 },
+  { id: 'm43', text: 'Alright honey, do well to keep checking your mail to know if the bank has contacted you.', time: '10:21 AM', date: '24 August', outgoing: true, order: 53 },
 ];
 
 function buildChatItems(messages: Message[]): ChatItem[] {
@@ -139,6 +149,7 @@ function DatePill({ label }: { label: string }) {
 
 function MessageBubble({ message }: { message: Message }) {
   const colors = useColors();
+  const isMissedCall = message.event === 'missed-voice-call';
   return (
     <View
       style={[
@@ -151,11 +162,27 @@ function MessageBubble({ message }: { message: Message }) {
           styles.bubble,
           (message.attachment === 'receipt' || message.attachment === 'bank-email') &&
             styles.receiptBubble,
+          isMissedCall && styles.callBubble,
           message.outgoing
             ? { backgroundColor: colors.outgoingBubble }
             : { backgroundColor: colors.incomingBubble },
         ]}
       >
+        {isMissedCall ? (
+          <View style={styles.callContent}>
+            <View style={[styles.callIcon, { backgroundColor: colors.secondary }]}>
+              <Feather name="phone-off" size={16} color={colors.mutedForeground} />
+            </View>
+            <View style={styles.callText}>
+              <Text style={[styles.callTitle, { color: colors.foreground }]}>
+                Voice call
+              </Text>
+              <Text style={[styles.callSubtitle, { color: colors.mutedForeground }]}>
+                No answer
+              </Text>
+            </View>
+          </View>
+        ) : null}
         {message.attachment === 'receipt' || message.attachment === 'bank-email' ? (
           <Image
             accessibilityLabel={
@@ -173,7 +200,7 @@ function MessageBubble({ message }: { message: Message }) {
             ]}
           />
         ) : null}
-        {message.text ? (
+        {!isMissedCall && message.text ? (
           <Text style={[styles.messageText, { color: colors.foreground }]}>
             {message.text}
           </Text>
@@ -628,6 +655,36 @@ const styles = StyleSheet.create({
   },
   bankEmailImage: {
     height: 330,
+  },
+  callBubble: {
+    minWidth: 168,
+    paddingBottom: 2,
+  },
+  callContent: {
+    alignItems: 'center',
+    flexDirection: 'row',
+    gap: 10,
+    paddingRight: 8,
+  },
+  callIcon: {
+    alignItems: 'center',
+    borderRadius: 18,
+    height: 36,
+    justifyContent: 'center',
+    width: 36,
+  },
+  callText: {
+    flex: 1,
+    minWidth: 0,
+  },
+  callTitle: {
+    fontFamily: 'Inter_600SemiBold',
+    fontSize: 15,
+  },
+  callSubtitle: {
+    fontFamily: 'Inter_400Regular',
+    fontSize: 12,
+    marginTop: 1,
   },
   attachmentCaption: {
     fontFamily: 'Inter_400Regular',
