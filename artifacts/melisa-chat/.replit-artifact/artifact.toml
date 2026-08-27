@@ -1,0 +1,24 @@
+kind = "mobile"
+previewPath = "/melisa-chat/"
+title = "Melisa Chat"
+description = "A private, WhatsApp-inspired mobile chat experience recreating the conversation with Melisa from the provided screenshots, including dated history, message composer, and persistent local messages."
+version = "1.0.0"
+id = "artifacts/melisa-chat"
+router = "expo-domain"
+
+[[services]]
+name = "expo"
+ensurePreviewReachable = "/status"
+paths = [ "/melisa-chat/" ]
+localPort = 24704
+
+[services.development]
+run = "pnpm --filter @workspace/melisa-chat run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/melisa-chat", "run", "build" ]
+run = [ "pnpm", "--filter", "@workspace/melisa-chat", "run", "serve" ]
+
+[services.env]
+PORT = "24704"
+BASE_PATH = "/melisa-chat/"
